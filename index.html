@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ejercicios ESG — Burger King</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Barlow',sans-serif;font-size:13px;background:#f4f4f6;padding:20px;}
+.wrapper{max-width:960px;margin:0 auto;}
+.top-banner{background:#1a1a2e;border-radius:8px 8px 0 0;padding:14px 20px;display:flex;align-items:center;gap:12px;}
+.logo-pill{background:#D85A30;border-radius:4px;padding:4px 12px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:1px;color:#fff;}
+.top-title{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;color:#fff;letter-spacing:.5px;}
+.nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px;background:#252545;border-bottom:2px solid #D85A30;}
+.nav-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:7px 16px;font-size:12px;font-weight:500;cursor:pointer;color:rgba(255,255,255,.75);font-family:'Barlow',sans-serif;transition:all .15s;}
+.nav-btn.active{background:#D85A30;border-color:#D85A30;color:#fff;}
+.nav-btn:hover:not(.active){background:rgba(255,255,255,.2);color:#fff;}
+.page{display:none;padding:24px 20px;background:#fff;border:2px solid #1a1a2e;border-top:none;border-radius:0 0 8px 8px;}
+.page.active{display:block;}
+.ex-header{display:flex;align-items:center;gap:10px;margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid #1a1a2e;}
+.ex-badge{background:#D85A30;color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:1.5px;padding:4px 12px;border-radius:4px;text-transform:uppercase;}
+.ex-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;color:#1a1a2e;}
+.card{background:#f8f8fb;border:1px solid rgba(0,0,0,.1);border-radius:8px;padding:16px;margin-bottom:14px;}
+.card-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;color:#1a1a2e;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px;}
+.input-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.input-label{font-size:12px;color:#555;width:170px;flex-shrink:0;}
+.input-box{border:1.5px solid rgba(0,0,0,.2);border-radius:6px;padding:7px 10px;font-size:13px;font-family:'Barlow',sans-serif;width:100px;background:#fff;}
+.input-unit{font-size:11px;color:#888;}
+.result-row{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;border-radius:6px;margin-bottom:6px;background:#fff;border:1px solid rgba(0,0,0,.08);}
+.result-label{font-size:12px;color:#555;}
+.result-val{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;}
+.rv-g{color:#3B6D11;} .rv-o{color:#D85A30;} .rv-b{color:#185FA5;}
+.total-box{background:#1a1a2e;color:#fff;border-radius:8px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;margin-top:12px;}
+.total-label{font-size:13px;color:rgba(255,255,255,.7);}
+.total-val{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;color:#fff;}
+.calc-btn{background:#D85A30;color:#fff;border:none;border-radius:6px;padding:10px 22px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.8px;cursor:pointer;margin-top:10px;}
+.calc-btn:hover{background:#b8461f;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+.ceo-bar{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.ceo-label{font-size:11px;color:#555;width:70px;flex-shrink:0;}
+.ceo-track{flex:1;height:8px;background:rgba(0,0,0,.08);border-radius:4px;overflow:hidden;}
+.ceo-fill{height:100%;border-radius:4px;transition:width .4s;}
+.ceo-val{font-size:11px;font-weight:600;width:34px;text-align:right;}
+.formula-box{background:#1a1a2e;color:#fff;border-radius:6px;padding:10px 16px;font-family:'Barlow Condensed',sans-serif;font-size:14px;margin-bottom:14px;line-height:1.8;}
+.formula-box span{color:#f7a97a;}
+.slider-wrap{margin-bottom:12px;}
+.sl-row{display:flex;justify-content:space-between;font-size:11px;color:#666;margin-bottom:4px;}
+input[type=range]{width:100%;accent-color:#D85A30;}
+.rep-box{border-radius:8px;padding:12px;margin-top:8px;border-left:4px solid;}
+.rep-pos{background:#EAF3DE;border-color:#3B6D11;}
+.rep-neg{background:#FCEBEB;border-color:#A32D2D;}
+.rep-neu{background:#E6F1FB;border-color:#185FA5;}
+.rep-title{font-weight:600;font-size:12px;margin-bottom:4px;}
+.rep-body{font-size:11px;color:#555;line-height:1.5;}
+.priority-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;border:1px solid rgba(0,0,0,.1);margin-bottom:8px;background:#fff;cursor:default;}
+.pnum{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:'Barlow Condensed',sans-serif;flex-shrink:0;}
+.pn1{background:#D85A30;color:#fff;} .pn2{background:#185FA5;color:#fff;} .pn3{background:#3B6D11;color:#fff;}
+.priority-name{font-weight:500;font-size:13px;flex:1;}
+.pscore{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600;margin-left:4px;}
+.ps-e{background:#FCEBEB;color:#A32D2D;}
+.ps-c{background:#FAEEDA;color:#854F0B;}
+.ps-f{background:#EAF3DE;color:#3B6D11;}
+.ps-x{background:#EEEDFE;color:#534AB7;}
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:10px;font-weight:600;}
+.bdg-ok{background:#EAF3DE;color:#3B6D11;}
+.bdg-w{background:#FAEEDA;color:#854F0B;}
+.bdg-bad{background:#FCEBEB;color:#A32D2D;}
+.strat-card{font-size:11px;line-height:1.7;padding:12px;background:#fff;border-radius:6px;}
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="top-banner">
+    <span class="logo-pill">BK</span>
+    <span class="top-title">Ejercicios Prácticos ESG — Burger King · 2025</span>
+  </div>
+  <div class="nav">
+    <button class="nav-btn active" onclick="showEx('e1')">Ejercicio 1: Huella de hamburguesa</button>
+    <button class="nav-btn" onclick="showEx('e2')">Ejercicio 2: Decisión de inversión</button>
+    <button class="nav-btn" onclick="showEx('e3')">Ejercicio 3: CEO mindset</button>
+  </div>
+
+  <!-- E1 -->
+  <div class="page active" id="ex-e1">
+    <div class="ex-header">
+      <span class="ex-badge">Ejercicio 1</span>
+      <span class="ex-title">Huella de carbono de una hamburguesa BK</span>
+    </div>
+    <div class="formula-box">Fórmula: <span>kg CO₂e = (peso en kg) × (factor de emisión)</span></div>
+    <div class="grid2">
+      <div>
+        <div class="card">
+          <div class="card-title">Ingredientes y energía</div>
+          <div class="input-row"><span class="input-label">Carne (g)</span><input class="input-box" id="carne_g" type="number" value="150" oninput="calcHuella()"><span class="input-unit">× factor 27 kg CO₂/kg</span></div>
+          <div class="input-row"><span class="input-label">Pan (g)</span><input class="input-box" id="pan_g" type="number" value="80" oninput="calcHuella()"><span class="input-unit">× factor 1.5 kg CO₂/kg</span></div>
+          <div class="input-row"><span class="input-label">Energía (kWh)</span><input class="input-box" id="energia_kwh" type="number" value="0.5" step="0.1" oninput="calcHuella()"><span class="input-unit">× factor 0.45 kg CO₂/kWh</span></div>
+          <button class="calc-btn" onclick="calcHuella()">Calcular huella</button>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-title">Resultado esperado</div>
+          <div class="result-row"><span class="result-label">Carne: 0.150 kg × 27</span><span class="result-val rv-g" id="r_carne">4.050 kg CO₂e</span></div>
+          <div class="result-row"><span class="result-label">Pan: 0.080 kg × 1.5</span><span class="result-val rv-b" id="r_pan">0.120 kg CO₂e</span></div>
+          <div class="result-row"><span class="result-label">Energía: 0.5 kWh × 0.45</span><span class="result-val rv-o" id="r_energia">0.225 kg CO₂e</span></div>
+          <div class="total-box"><span class="total-label">Total huella / hamburguesa</span><span class="total-val" id="r_total">4.395 kg CO₂e</span></div>
+        </div>
+        <div class="card" style="margin-top:0;">
+          <div class="card-title">Distribución de la huella</div>
+          <div class="ceo-bar"><span class="ceo-label">Carne</span><div class="ceo-track"><div class="ceo-fill" style="width:92%;background:#D85A30;" id="b_carne"></div></div><span class="ceo-val" id="bv_carne">92%</span></div>
+          <div class="ceo-bar"><span class="ceo-label">Pan</span><div class="ceo-track"><div class="ceo-fill" style="width:3%;background:#185FA5;" id="b_pan"></div></div><span class="ceo-val" id="bv_pan">3%</span></div>
+          <div class="ceo-bar"><span class="ceo-label">Energía</span><div class="ceo-track"><div class="ceo-fill" style="width:5%;background:#3B6D11;" id="b_energia"></div></div><span class="ceo-val" id="bv_energia">5%</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="background:#fff5e6;border-color:#D85A30;">
+      <div class="card-title" style="color:#D85A30;">Insight estratégico BK</div>
+      <div style="font-size:12px;color:#555;line-height:1.7;">Con ~18,000 restaurantes y ~2M hamburguesas/día globalmente, BK genera aproximadamente <strong id="insight_global">~8.8M kg CO₂e por día</strong> solo en hamburguesas. Esto equivale a <strong style="color:#D85A30;" id="insight_autos">~35,000 autos</strong> circulando un año entero — en emisiones de un solo día. Reducir 10% la carne = mayor impacto que eliminar pan + energía juntos.</div>
+    </div>
+  </div>
+
+  <!-- E2 -->
+  <div class="page" id="ex-e2">
+    <div class="ex-header">
+      <span class="ex-badge">Ejercicio 2</span>
+      <span class="ex-title">Decisión de inversión: energía renovable</span>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="card">
+          <div class="card-title">Parámetros del caso</div>
+          <div class="slider-wrap"><div class="sl-row"><span>OPEX actual anual (USD M)</span><strong id="lv_opex">100</strong></div><input type="range" min="50" max="500" value="100" id="sl_opex" oninput="calcDecision()"></div>
+          <div class="slider-wrap"><div class="sl-row"><span>Incremento OPEX energía renovable</span><strong id="lv_inc">10%</strong></div><input type="range" min="5" max="25" value="10" id="sl_inc" oninput="calcDecision()"></div>
+          <div class="slider-wrap"><div class="sl-row"><span>Reducción emisiones Scope 2</span><strong id="lv_red">30%</strong></div><input type="range" min="10" max="60" value="30" id="sl_red" oninput="calcDecision()"></div>
+          <div class="slider-wrap"><div class="sl-row"><span>Precio carbono (USD/ton CO₂)</span><strong id="lv_carb">$50</strong></div><input type="range" min="10" max="200" value="50" id="sl_carb" oninput="calcDecision()"></div>
+          <div class="slider-wrap"><div class="sl-row"><span>Emisiones Scope 2 actuales (kton/año)</span><strong id="lv_ems">500</strong></div><input type="range" min="100" max="2000" value="500" id="sl_ems" oninput="calcDecision()"></div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-title">Análisis financiero</div>
+          <div class="result-row"><span class="result-label">Costo adicional OPEX/año</span><span class="result-val rv-o" id="r_costo_opex">$10.0M USD</span></div>
+          <div class="result-row"><span class="result-label">Emisiones evitadas</span><span class="result-val rv-g" id="r_ems_evit">150 kton CO₂</span></div>
+          <div class="result-row"><span class="result-label">Ahorro con impuesto carbono</span><span class="result-val rv-g" id="r_ahorro_carb">$7.5M USD</span></div>
+          <div class="result-row"><span class="result-label">Costo neto real</span><span class="result-val rv-b" id="r_neto">$2.5M USD</span></div>
+          <div class="result-row"><span class="result-label">Break-even precio carbono</span><span class="result-val rv-o" id="r_break">$67/ton CO₂</span></div>
+          <div class="total-box" id="decision_box"><span class="total-label">Decisión recomendada</span><span class="total-val" id="r_decision">INVERTIR</span></div>
+        </div>
+        <div class="card" style="margin-top:0;">
+          <div class="card-title">Análisis de impacto reputacional</div>
+          <div class="rep-box rep-pos"><div class="rep-title">Sin impuesto al carbono (hoy)</div><div class="rep-body">Inversores ESG premian compromisos de renovables. Rating MSCI ESG mejora. Prima de valoración: +3–8% en múltiplo EV/EBITDA para empresas con compromisos verificados.</div></div>
+          <div class="rep-box rep-neu"><div class="rep-title">Con impuesto al carbono ($50+/ton)</div><div class="rep-body">La inversión se vuelve financieramente positiva. UE, Canadá y México avanzan hacia precios de carbono. El riesgo de NO invertir supera el costo en horizonte 5 años.</div></div>
+          <div class="rep-box rep-neg"><div class="rep-title">Si BK NO invierte</div><div class="rep-body">Riesgo de exclusión de portafolios ESG. Activismo accionarial. Desventaja vs. McDonald's y Yum! Brands que ya tienen compromisos de energía renovable 2030.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- E3 -->
+  <div class="page" id="ex-e3">
+    <div class="ex-header">
+      <span class="ex-badge">Ejercicio 3</span>
+      <span class="ex-title">CEO mindset: reducir 20% emisiones en 5 años</span>
+    </div>
+    <div class="card" style="background:#1a1a2e;color:#fff;border:none;margin-bottom:16px;">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;color:#f7a97a;margin-bottom:6px;">Mandato del CEO</div>
+      <div style="font-size:14px;color:rgba(255,255,255,.85);line-height:1.6;">"Tienes que reducir <strong style="color:#fff;">20% de emisiones</strong> en los próximos <strong style="color:#fff;">5 años</strong> sin comprometer la rentabilidad de los franquiciados ni la experiencia del consumidor."</div>
+    </div>
+
+    <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;color:#1a1a2e;margin-bottom:10px;text-transform:uppercase;letter-spacing:.8px;">Priorización con lógica: impacto · costo · facilidad</div>
+    <div class="priority-row"><div class="pnum pn1">1</div><div><div class="priority-name">Reducir carne en menú (plant-based + reformulación)</div><div style="font-size:10px;color:#888;">Principal fuente de Scope 3 · ~85% de la huella total</div></div><span class="pscore ps-e">Impacto: 9.5</span><span class="pscore ps-c">Costo: Alto</span><span class="pscore ps-x">Facilidad: Baja</span></div>
+    <div class="priority-row"><div class="pnum pn2">2</div><div><div class="priority-name">Eficiencia energética + energía renovable en restaurantes</div><div style="font-size:10px;color:#888;">Quick win · Scope 1+2 · Visible y medible</div></div><span class="pscore ps-e">Impacto: 6.2</span><span class="pscore" style="background:#EAF3DE;color:#3B6D11;">Costo: Medio</span><span class="pscore ps-f">Facilidad: Alta</span></div>
+    <div class="priority-row"><div class="pnum pn3">3</div><div><div class="priority-name">Cambiar empaques a material reciclable/compostable</div><div style="font-size:10px;color:#888;">Bajo impacto en CO₂ · Alto impacto reputacional</div></div><span class="pscore ps-e">Impacto: 3.1</span><span class="pscore ps-f">Costo: Bajo</span><span class="pscore ps-f">Facilidad: Alta</span></div>
+
+    <div class="grid3" style="margin-top:16px;">
+      <div class="card" style="text-align:center;">
+        <div class="card-title" style="color:#D85A30;">Reducir carne</div>
+        <div style="font-size:32px;font-weight:700;font-family:'Barlow Condensed',sans-serif;color:#D85A30;margin:8px 0;">~15%</div>
+        <div style="font-size:10px;color:#666;margin-bottom:8px;">reducción emisiones totales<br>con 10% menos carne en menú</div>
+        <span class="badge bdg-bad">Riesgo en ventas</span>
+      </div>
+      <div class="card" style="text-align:center;border:2px solid #185FA5;">
+        <div class="card-title" style="color:#185FA5;">Eficiencia energética</div>
+        <div style="font-size:32px;font-weight:700;font-family:'Barlow Condensed',sans-serif;color:#185FA5;margin:8px 0;">~5%</div>
+        <div style="font-size:10px;color:#666;margin-bottom:8px;">reducción emisiones totales<br>Scope 1+2 de forma rápida</div>
+        <span class="badge bdg-ok">Quick win</span>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div class="card-title" style="color:#3B6D11;">Empaques</div>
+        <div style="font-size:32px;font-weight:700;font-family:'Barlow Condensed',sans-serif;color:#3B6D11;margin:8px 0;">~1%</div>
+        <div style="font-size:10px;color:#666;margin-bottom:8px;">reducción emisiones totales<br>alto impacto reputacional</div>
+        <span class="badge bdg-w">Reputación</span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px;background:#fff8f5;border-color:#D85A30;">
+      <div class="card-title" style="color:#D85A30;">Recomendación CEO — estrategia combinada 5 años</div>
+      <div class="grid3" style="margin-top:10px;">
+        <div class="strat-card" style="border-left:3px solid #D85A30;"><strong style="display:block;color:#D85A30;margin-bottom:4px;">Año 1–2: Quick wins</strong>Energía renovable en restaurantes propios + packaging sostenible. Visible, medible, bajo costo. Genera credibilidad ante inversores y reguladores.</div>
+        <div class="strat-card" style="border-left:3px solid #185FA5;"><strong style="display:block;color:#185FA5;margin-bottom:4px;">Año 2–4: Transformación</strong>Ampliar plant-based, opciones de menor porción cárnica, reformular 20% del menú core. Mayor impacto en Scope 3 y engagement del consumidor.</div>
+        <div class="strat-card" style="border-left:3px solid #3B6D11;"><strong style="display:block;color:#3B6D11;margin-bottom:4px;">Año 4–5: Sistémico</strong>Estándares GEI en contratos de proveedores y franquiciados. Certificaciones verificadas. Meta: reducción ≥20% CO₂e documentada y auditada.</div>
+      </div>
+      <div class="total-box" style="margin-top:14px;"><span class="total-label">Reducción estimada combinada en 5 años</span><span class="total-val">21–23% CO₂e</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showEx(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('ex-'+id).classList.add('active');
+  const idx={'e1':0,'e2':1,'e3':2}[id];
+  document.querySelectorAll('.nav-btn')[idx].classList.add('active');
+}
+function calcHuella(){
+  const cg=parseFloat(document.getElementById('carne_g').value)||150;
+  const pg=parseFloat(document.getElementById('pan_g').value)||80;
+  const ek=parseFloat(document.getElementById('energia_kwh').value)||0.5;
+  const c=(cg/1000)*27, p=(pg/1000)*1.5, e=ek*0.45;
+  const tot=c+p+e;
+  document.getElementById('r_carne').textContent=c.toFixed(3)+' kg CO₂e';
+  document.getElementById('r_pan').textContent=p.toFixed(3)+' kg CO₂e';
+  document.getElementById('r_energia').textContent=e.toFixed(3)+' kg CO₂e';
+  document.getElementById('r_total').textContent=tot.toFixed(3)+' kg CO₂e';
+  const cp=Math.round(c/tot*100), pp=Math.round(p/tot*100), ep=Math.round(e/tot*100);
+  document.getElementById('b_carne').style.width=cp+'%';
+  document.getElementById('b_pan').style.width=Math.max(pp,1)+'%';
+  document.getElementById('b_energia').style.width=Math.max(ep,1)+'%';
+  document.getElementById('bv_carne').textContent=cp+'%';
+  document.getElementById('bv_pan').textContent=pp+'%';
+  document.getElementById('bv_energia').textContent=ep+'%';
+  const daily=tot*2000000;
+  document.getElementById('insight_global').textContent='~'+Math.round(daily/100000)/10+'M kg CO₂e por día';
+  document.getElementById('insight_autos').textContent='~'+Math.round(daily/251).toLocaleString()+' autos';
+}
+function calcDecision(){
+  const opex=parseFloat(document.getElementById('sl_opex').value);
+  const inc=parseFloat(document.getElementById('sl_inc').value)/100;
+  const red=parseFloat(document.getElementById('sl_red').value)/100;
+  const carb=parseFloat(document.getElementById('sl_carb').value);
+  const ems=parseFloat(document.getElementById('sl_ems').value);
+  document.getElementById('lv_opex').textContent=opex;
+  document.getElementById('lv_inc').textContent=Math.round(inc*100)+'%';
+  document.getElementById('lv_red').textContent=Math.round(red*100)+'%';
+  document.getElementById('lv_carb').textContent='$'+carb;
+  document.getElementById('lv_ems').textContent=ems;
+  const costoExtra=opex*inc;
+  const emsEvit=ems*red;
+  const ahorroCarb=(emsEvit*1000*carb)/1000000;
+  const neto=costoExtra-ahorroCarb;
+  const breakeven=costoExtra*1000000/(emsEvit*1000);
+  document.getElementById('r_costo_opex').textContent='$'+costoExtra.toFixed(1)+'M USD';
+  document.getElementById('r_ems_evit').textContent=emsEvit.toFixed(0)+' kton CO₂';
+  document.getElementById('r_ahorro_carb').textContent='$'+ahorroCarb.toFixed(1)+'M USD';
+  document.getElementById('r_neto').textContent=(neto>=0?'+':'')+neto.toFixed(1)+'M USD';
+  document.getElementById('r_break').textContent='$'+Math.round(breakeven)+'/ton CO₂';
+  const dec=document.getElementById('r_decision');
+  const box=document.getElementById('decision_box');
+  if(neto<=0){dec.textContent='INVERTIR HOY';box.style.background='#3B6D11';}
+  else if(neto<costoExtra*0.5){dec.textContent='INVERTIR';box.style.background='#185FA5';}
+  else{dec.textContent='EVALUAR';box.style.background='#854F0B';}
+}
+calcHuella();
+calcDecision();
+</script>
+</body>
+</html>
